@@ -12,7 +12,7 @@ RUN npm run build
 FROM python:3.14-slim-trixie
 
 # Static build: Debian's ffmpeg package drags in ~390MB of graphics libraries.
-COPY --from=mwader/static-ffmpeg:7.1 /ffmpeg /usr/local/bin/
+COPY --from=mwader/static-ffmpeg:9.1 /ffmpeg /usr/local/bin/
 
 WORKDIR /app
 COPY server/requirements.txt ./
