@@ -1,6 +1,5 @@
 # --- build: the Angular web app ---
-# Angular 16 supports Node 16/18 only. Not slim: the backend-mock's
-# websocket dev dependency compiles bufferutil with node-gyp.
+# Angular 16 supports Node 16/18 only.
 FROM node:18-bookworm AS web-app
 
 WORKDIR /build/web-app
