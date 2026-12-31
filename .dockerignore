@@ -1,0 +1,6 @@
+# Allow-list: only what the image build needs (keeps ./model out of the context).
+*
+!server/
+!web-app/
+web-app/node_modules
+web-app/.angular

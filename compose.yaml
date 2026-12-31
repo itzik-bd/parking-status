@@ -1,0 +1,49 @@
+# Reachable only through the tailnet: no ports are published to the Mac.
+# Start with `make up` so 1Password injects the secrets.
+name: parking-status  # fixed regardless of checkout folder; `make up` prunes by this label
+x-logging: &logging
+  driver: local  # rotates by default, unlike json-file
+
+services:
+  # Does nothing but own the network that the other two share, so either of
+  # them can restart without cutting the other one off.
+  network:
+    image: tailscale/tailscale:stable  # any image with `sleep`; this one is needed anyway
+    entrypoint: ["sleep", "infinity"]
+    init: true
+    hostname: parking
+    logging: *logging
+    restart: unless-stopped
+
+  tailscale:
+    image: tailscale/tailscale:stable
+    network_mode: service:network
+    environment:
+      TS_HOSTNAME: parking
+      # Passed through from op run. Only used for the first login (TS_AUTH_ONCE);
+      # afterwards the node identity lives in tailscale-state.
+      TS_AUTHKEY:
+      TS_AUTH_ONCE: "true"
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SERVE_CONFIG: /config/serve.json
+    volumes:
+      - tailscale-state:/var/lib/tailscale
+      - ./tailscale:/config:ro
+    logging: *logging
+    restart: unless-stopped
+
+  app:
+    build: .
+    network_mode: service:network
+    environment:
+      # Passed through from op run; left unset otherwise, so the server refuses to start.
+      CAMERA_ADDRESS:
+    volumes:
+      - ./model:/app/model:ro
+    tmpfs:
+      - /app/images:size=64m
+    logging: *logging
+    restart: unless-stopped
+
+volumes:
+  tailscale-state:
