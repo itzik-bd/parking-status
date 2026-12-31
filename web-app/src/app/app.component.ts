@@ -1,5 +1,4 @@
 import {Component, OnInit} from '@angular/core';
-import {HttpClient} from "@angular/common/http";
 import {ParkingStatus, SingleEvent, WebSocketLifeCycleEvent} from "./model";
 import {environment} from "../environments/environment";
 import {DataService} from "./services/data.service";
@@ -32,8 +31,7 @@ export class AppComponent implements OnInit {
 
   private timerInterval: NodeJS.Timer | null = null;
 
-  constructor(private http: HttpClient,
-              private dataService: DataService) {
+  constructor(private dataService: DataService) {
   }
 
   ngOnInit(): void {
