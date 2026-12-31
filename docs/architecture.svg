@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 1004 530" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Parking status architecture</title>
+  <desc id="d">A phone opens the web app over an encrypted Tailscale connection to the home server. The public Tailscale service signs both devices in and helps them connect, relaying the encrypted traffic if a direct connection is not possible. On the home server, Tailscale forwards requests to the Python server. While someone is connected, the server captures a frame from the camera on the home network, classifies it with model.tflite, pushes the result and repeats 15 seconds later. The model is trained separately in a notebook.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#57606a"/></marker>
+  </defs>
+  <style>
+    .box { fill: #fff; stroke: #d0d7de; stroke-width: 1.5 }
+    .step { fill: #ddf4ff; stroke: #80ccff }
+    .line { fill: none; stroke: #57606a; stroke-width: 1.75 }
+    .dash { stroke-dasharray: 5 5 }
+    .name { font-size: 15px; font-weight: 600; fill: #1f2328 }
+    .text { font-size: 13px; font-weight: 400; fill: #57606a }
+    .do { font-size: 13px; fill: #0a3069 }
+    .mid { text-anchor: middle }
+  </style>
+  <rect x="1" y="1" width="1002" height="528" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+
+  <!-- home network, home server -->
+  <rect x="236" y="20" width="752" height="396" rx="14" fill="#dafbe1" fill-opacity=".55" stroke="#4ac26b" stroke-dasharray="6 5"/>
+  <text x="256" y="401" class="name">Home network</text>
+  <rect x="254" y="38" width="550" height="338" rx="12" fill="#eaeef2" stroke="#afb8c1"/>
+  <text x="272" y="358" class="name">Home server<tspan dx="8" class="text">Docker Compose</tspan></text>
+
+  <!-- outside -->
+  <rect x="16" y="40" width="144" height="66" rx="10" fill="#fbefff" stroke="#d8b9ff" stroke-width="1.5"/>
+  <text x="88" y="69" class="name mid">Tailscale service</text>
+  <text x="88" y="89" class="text mid">public internet</text>
+  <rect x="16" y="190" width="144" height="86" rx="10" class="box"/>
+  <text x="88" y="228" class="name mid">Phone</text>
+  <text x="88" y="249" class="text mid">web app</text>
+
+  <!-- tailscale container -->
+  <rect x="272" y="190" width="116" height="86" rx="10" class="box"/>
+  <text x="330" y="228" class="name mid">Tailscale</text>
+  <text x="330" y="249" class="text mid">HTTPS proxy</text>
+
+  <!-- python server -->
+  <rect x="464" y="84" width="180" height="246" rx="10" class="box"/>
+  <text x="554" y="112" class="name mid">Python server</text>
+  <rect x="480" y="128" width="148" height="36" rx="7" class="step"/>
+  <text x="554" y="151" class="do mid">1. Capture a frame</text>
+  <rect x="480" y="181" width="148" height="36" rx="7" class="step"/>
+  <text x="554" y="204" class="do mid">2. Classify it</text>
+  <rect x="480" y="234" width="148" height="36" rx="7" class="step"/>
+  <text x="554" y="257" class="do mid">3. Push the result</text>
+  <path d="M554 164v15" class="line" marker-end="url(#a)"/>
+  <path d="M554 217v15" class="line" marker-end="url(#a)"/>
+  <text x="554" y="303" class="text mid">repeats 15 seconds later</text>
+
+  <!-- model, camera, notebook -->
+  <rect x="680" y="173" width="108" height="52" rx="10" class="box"/>
+  <text x="734" y="204" class="name mid">model.tflite</text>
+  <rect x="864" y="103" width="108" height="86" rx="10" class="box"/>
+  <text x="918" y="141" class="name mid">Camera</text>
+  <text x="918" y="162" class="text mid">parking view</text>
+  <rect x="659" y="452" width="150" height="62" rx="10" class="box"/>
+  <text x="734" y="480" class="name mid">Notebook</text>
+  <text x="734" y="500" class="text mid">trains the model</text>
+
+  <!-- connections -->
+  <path d="M88 188V108" class="line dash" marker-end="url(#a)"/>
+  <path d="M330 188V73H162" class="line dash" marker-end="url(#a)"/>
+  <text x="322" y="64" class="text mid">sign-in and keys</text>
+  <path d="M162 233H270" class="line" marker-end="url(#a)"/>
+  <text x="198" y="223" class="text mid">HTTPS</text>
+  <text x="198" y="252" class="text mid">WebSocket</text>
+  <path d="M390 233H462" class="line" marker-end="url(#a)"/>
+  <text x="426" y="223" class="text mid">localhost</text>
+  <path d="M630 146H862" class="line" marker-end="url(#a)"/>
+  <text x="834" y="136" class="text mid">RTSP</text>
+  <path d="M678 199H630" class="line" marker-end="url(#a)"/>
+  <path d="M734 450V227" class="line dash" marker-end="url(#a)"/>
+  <text x="744" y="438" class="text">copied by hand</text>
+
+  <text x="16" y="484" class="text">Connections point from the side that opens them.</text>
+  <text x="16" y="504" class="text">Traffic is end-to-end encrypted: direct when possible, otherwise through a Tailscale relay.</text>
+</svg>

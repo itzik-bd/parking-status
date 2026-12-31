@@ -4,14 +4,13 @@
 
 ### Collect data
 
-* Created a [S3 bucket](../infrastructure/app/resource.bucket.images-periodic.tf) to store the images
-* Created a [scheduler](../infrastructure/app/resource.scheduler.tf) to invoke [video-stream-capture](../infrastructure/app/resource.video-stream-capture.tf) lambda every 30 minutes for capture image and upload it to the S3 bucket
+The images were captured periodically, every 30 minutes, from the same camera that the application uses.
 
 ### Label data
 
 Create a directory `mkdir parking-status-dataset`.
 
-Manually download the images from the S3 bucket and label them into the following folders:
+Manually label the images into the following folders:
 * `available/` - if the parking spot is available
 * `taken/` - if no parking spot is available 
 
@@ -31,18 +30,11 @@ parking-status-dataset
   ```
   find parking-status-dataset -name '*.jpeg' -print0 | tar --disable-copyfile -cvzf parking-status-dataset.tgz --files-from -
   ```
-* Upload `parking-status-dataset.tgz` to a publicly available [S3 bucket](../infrastructure/shared/resource.bucket.ml.tf):
-  ```
-  aws s3 cp parking-status-dataset.tgz s3://parking-status-ml/
-  ```
-### 
+* Upload `parking-status-dataset.tgz` to a publicly available URL, and set it as `dataset_url` in the notebook
 
 ## Train the model
 
 * Click [here](https://colab.research.google.com/github/itzik-bd/parking-status/blob/main/machine-learning/parking-status-classification.ipynb) to open the Jupyter notebook via Google Colab.
 * Run the notebook
 * Download the generated model under `/content/model.tflite` to your local machine
-* Upload the model to s3 bucket:
-  ```
-  aws s3 cp model.tflite s3://parking-status-ml/
-  ```
+* Place it at `model/model.tflite` in the repository root, where the server loads it from
