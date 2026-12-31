@@ -13,9 +13,9 @@
     "@angular/core": "^16.2.2",
     "@angular/platform-browser": "^16.2.2",
     "@angular/platform-browser-dynamic": "^16.2.2",
-    "moment": "^2.29.1",
-    "rxjs": "~7.4.0",
-    "tslib": "^2.3.0",
+    "moment": "^2.31.0",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.9.1",
     "zone.js": "~0.13.1"
   },
   "devDependencies": {
