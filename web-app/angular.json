@@ -54,7 +54,6 @@
               "outputHashing": "all"
             },
             "dev-local": {
-              "buildOptimizer": false,
               "optimization": false,
               "vendorChunk": true,
               "extractLicenses": false,
@@ -68,10 +67,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "web-app:build:production"
+              "buildTarget": "web-app:build:production"
             },
             "dev-local": {
-              "browserTarget": "web-app:build:dev-local",
+              "buildTarget": "web-app:build:dev-local",
               "proxyConfig": "proxy-dev-local.conf.json"
             }
           },

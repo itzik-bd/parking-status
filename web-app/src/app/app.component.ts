@@ -1,12 +1,13 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
 import {ParkingStatus, SingleEvent, WebSocketLifeCycleEvent} from "./model";
 import {environment} from "../environments/environment";
 import {DataService} from "./services/data.service";
-import * as moment from "moment";
-import { Moment } from 'moment';
+import moment, { Moment } from 'moment';
 
 @Component({
   selector: 'app-root',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager, // the state is plain fields, not signals
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
@@ -29,7 +30,7 @@ export class AppComponent implements OnInit {
   public lastUpdate: Moment | null = null;
   public message: string | null = null;
 
-  private timerInterval: NodeJS.Timer | null = null;
+  private timerInterval: ReturnType<typeof setInterval> | null = null;
 
   constructor(private dataService: DataService) {
   }
