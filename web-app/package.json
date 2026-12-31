@@ -21,13 +21,13 @@
     "zone.js": "~0.16.4"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^22.3.2",
+    "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
     "@types/finalhandler": "^1.2.4",
     "@types/node": "^24.0.0",
     "@types/serve-static": "^2.2.0",
-    "@types/ws": "^8.18.2",
+    "@types/ws": "^8.18.0",
     "finalhandler": "^2.1.1",
     "serve-static": "^2.2.1",
     "typescript": "~6.0.0",
