@@ -2,7 +2,7 @@
   "name": "web-app",
   "version": "0.0.0",
   "scripts": {
-    "start:backend-mock-server": "cd test-utils/backend-mock && ts-node start-backend-mock-server.ts",
+    "start:backend-mock-server": "cd test-utils/backend-mock && node start-backend-mock-server.ts",
     "start:dev-local": "ng serve",
     "build": "ng build --configuration=production"
   },
@@ -30,7 +30,6 @@
     "@types/ws": "^8.18.2",
     "finalhandler": "^2.1.1",
     "serve-static": "^2.2.1",
-    "ts-node": "^10.4.0",
     "typescript": "~6.0.0",
     "ws": "^8.23.4"
   }
