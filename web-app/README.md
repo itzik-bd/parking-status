@@ -1,6 +1,6 @@
 # Web app
 
-The Angular 22 frontend of the parking status application. It requires Node 24.
+The Angular 22 frontend of the parking status application. It requires Node 26.
 
 Install the dependencies with `npm ci`.
 
