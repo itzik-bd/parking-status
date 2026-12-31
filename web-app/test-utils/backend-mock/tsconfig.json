@@ -1,5 +1,7 @@
 {
   "compilerOptions": {
-    "module": "CommonJS"
+    "module": "CommonJS",
+    "esModuleInterop": true,
+    "strict": true
   }
 }
