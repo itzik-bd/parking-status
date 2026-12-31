@@ -9,7 +9,7 @@ export interface ParkingSlot {
 }
 
 export interface SingleEvent {
-  type: 'loading' | 'update';
+  type: 'loading' | 'update' | 'error';
 }
 
 export type WebSocketLifeCycleType = 'connect' | 'disconnect' | 'error';
