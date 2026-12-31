@@ -15,6 +15,7 @@
     "@angular/compiler": "^22.3.4",
     "@angular/core": "^22.3.4",
     "@angular/platform-browser": "^22.3.4",
+    "@fortawesome/fontawesome-free": "^7.3.1",
     "moment": "^2.31.0",
     "rxjs": "~7.8.2",
     "tslib": "^2.9.1",
