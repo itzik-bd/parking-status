@@ -4,7 +4,6 @@
   "scripts": {
     "start:backend-mock-server": "cd test-utils/backend-mock && ts-node start-backend-mock-server.ts",
     "start:dev-local": "ng serve",
-    "start:dev-prod": "ts-node set-dev-prod-env.ts && ng serve --configuration=dev-prod",
     "build": "rimraf ../target/web-app && ng build --configuration=production",
     "test": "ng test"
   },
@@ -18,7 +17,6 @@
     "@angular/platform-browser": "^16.2.2",
     "@angular/platform-browser-dynamic": "^16.2.2",
     "@angular/router": "^16.2.2",
-    "dotenv-expand": "^5.1.0",
     "moment": "^2.29.1",
     "rxjs": "~7.4.0",
     "tslib": "^2.3.0",
@@ -31,7 +29,6 @@
     "@types/jasmine": "~3.10.0",
     "@types/node": "^18.17.12",
     "@types/websocket": "^1.0.4",
-    "dotenv": "^10.0.0",
     "finalhandler": "^1.1.2",
     "jasmine-core": "~3.10.0",
     "karma": "~6.3.0",

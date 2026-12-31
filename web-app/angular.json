@@ -60,20 +60,6 @@
               "extractLicenses": false,
               "sourceMap": true,
               "namedChunks": true
-            },
-            "dev-prod": {
-              "buildOptimizer": false,
-              "optimization": false,
-              "vendorChunk": true,
-              "extractLicenses": false,
-              "sourceMap": true,
-              "namedChunks": true,
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.dev-prod.ts"
-                }
-              ]
             }
           },
           "defaultConfiguration": "dev-local"
@@ -87,10 +73,6 @@
             "dev-local": {
               "browserTarget": "web-app:build:dev-local",
               "proxyConfig": "proxy-dev-local.conf.json",
-              "disableHostCheck": true
-            },
-            "dev-prod": {
-              "browserTarget": "web-app:build:dev-prod",
               "disableHostCheck": true
             }
           },
