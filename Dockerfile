@@ -1,6 +1,5 @@
 # --- build: the Angular web app ---
-# Angular 16 supports Node 16/18 only.
-FROM node:18-bookworm AS web-app
+FROM node:24-bookworm-slim AS web-app
 
 WORKDIR /build/web-app
 COPY web-app/package.json web-app/package-lock.json ./
