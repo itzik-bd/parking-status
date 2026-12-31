@@ -1,4 +1,4 @@
-import {request, server} from 'websocket';
+import {WebSocketServer, type WebSocket} from 'ws';
 import * as serveStatic from 'serve-static';
 import * as finalhandler from 'finalhandler';
 import * as http from 'http';
@@ -19,16 +19,15 @@ function start (port: number) {
     });
 
     // create the server
-    const wsServer = new server({
-        httpServer: _httpServer,
+    const wsServer = new WebSocketServer({
+        server: _httpServer,
     });
 
     // WebSocket server
-    wsServer.on('request', (request) => handleConnection(request));
+    wsServer.on('connection', (connection) => handleConnection(connection));
 }
 
-function handleConnection(request: request) {
-  const connection = request.accept(undefined, request.origin);
+function handleConnection(connection: WebSocket) {
   let isNextMessageIsLoading: boolean = true;
   let nextResultAvailable: boolean = true;
   let interval: NodeJS.Timeout;
@@ -38,7 +37,7 @@ function handleConnection(request: request) {
   scheduleNextMessage(2);
 
   // stop the interval upon client close connection
-  connection.on('close', (_connection) => {
+  connection.on('close', () => {
     console.log("client disconnected");
     clearInterval(interval);
   });
