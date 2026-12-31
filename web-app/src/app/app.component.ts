@@ -23,6 +23,9 @@ export class AppComponent implements OnInit {
   // and then processed)
   public isLoading: boolean = false;
 
+  // whether the last refresh failed (the server keeps retrying)
+  public isLastRefreshFailed: boolean = false;
+
   public status: ParkingStatus | null = null;
   public lastUpdate: Moment | null = null;
   public message: string | null = null;
@@ -56,6 +59,8 @@ export class AppComponent implements OnInit {
       this.message = `last update ${this.calculateSecondsSinceLastUpdate()} seconds ago\n(active for ${this.calculateTotalTime()})`;
     } else if (this.isLoading) {
       this.message = `Analyzing...\n(since ${this.calculateSecondsSinceLastUpdate()} seconds ago)`;
+    } else if (this.isLastRefreshFailed) {
+      this.message = `Couldn't check the parking\n(trying again shortly)`;
     } else if (this.isConnected) {
       this.message = `Connected, waiting...\n(since ${this.calculateSecondsSinceLastUpdate()} seconds ago)`;
     } else if (this.isConnecting) {
@@ -90,6 +95,7 @@ export class AppComponent implements OnInit {
     this.isConnected = false;
     this.isConnecting = false;
     this.isLoading = false;
+    this.isLastRefreshFailed = false;
     this.status = null;
     this.clearInterval();
     this.message = reason;
@@ -99,6 +105,7 @@ export class AppComponent implements OnInit {
     switch (response.type) {
       case "update": {
         this.isLoading = false;
+        this.isLastRefreshFailed = false;
         this.status = response as ParkingStatus;
         this.lastUpdate = moment(this.status.lastUpdate);
         this.updateTimerMessage();
@@ -106,6 +113,13 @@ export class AppComponent implements OnInit {
       }
       case "loading": {
         this.isLoading = true;
+        break;
+      }
+      case "error": {
+        this.isLoading = false;
+        this.isLastRefreshFailed = true;
+        this.status = null; // don't keep showing a result that may be outdated
+        this.updateTimerMessage();
         break;
       }
       default: {
@@ -135,6 +149,8 @@ export class AppComponent implements OnInit {
   calculateBigAreaIcon(): string {
     if (this.status) {
       return this.isLoading ? 'fas fa-spinner fa-8x fa-spin' : 'fas fa-parking fa-8x';
+    } else if (this.isLastRefreshFailed && !this.isLoading) {
+      return 'fa-10x fas fa-video-slash icon-connecting';
     } else if (this.isConnecting || this.isConnected || this.isLoading) {
       return 'fa-10x fab fa-connectdevelop fa-pulse icon-connecting';
     } else {
