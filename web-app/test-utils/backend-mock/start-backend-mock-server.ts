@@ -1,10 +1,9 @@
 import {WebSocketServer, type WebSocket} from 'ws';
-import * as serveStatic from 'serve-static';
-import * as finalhandler from 'finalhandler';
-import * as http from 'http';
-import {Server} from "http";
+import serveStatic from 'serve-static';
+import finalhandler from 'finalhandler';
+import * as http from 'node:http';
 
-let _httpServer: Server;
+let _httpServer: http.Server;
 
 function start (port: number) {
     const serve = serveStatic('static/', {});
@@ -60,7 +59,7 @@ function handleConnection(connection: WebSocket) {
     scheduleNextMessage(timeoutSeconds);
   }
 
-  function scheduleNextMessage(timeoutSeconds) {
+  function scheduleNextMessage(timeoutSeconds: number) {
     interval = setTimeout(() => sendMessageAndScheduleNextMessage(), timeoutSeconds * 1000);
   }
 
