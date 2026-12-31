@@ -9,7 +9,7 @@ COPY web-app/ ./
 RUN npm run build
 
 # --- runtime: server + ffmpeg, model mounted at /app/model ---
-FROM python:3.12-slim-bookworm
+FROM python:3.14-slim-trixie
 
 # Static build: Debian's ffmpeg package drags in ~390MB of graphics libraries.
 COPY --from=mwader/static-ffmpeg:7.1 /ffmpeg /usr/local/bin/
