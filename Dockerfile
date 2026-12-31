@@ -1,5 +1,5 @@
 # --- build: the Angular web app ---
-FROM node:24-bookworm-slim AS web-app
+FROM node:26-trixie-slim AS web-app
 
 WORKDIR /build/web-app
 COPY web-app/package.json web-app/package-lock.json ./
